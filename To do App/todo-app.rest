@@ -1,0 +1,50 @@
+### Get / -- check if website loads
+GET http://localhost:5001
+
+### Register a user
+POST http://localhost:5001/auth/register
+Content-Type: application/json
+
+{
+    "username": "JohnDoe@gmail.com",
+    "password": "12345"
+}
+
+### Login a user
+POST http://localhost:5001/auth/login
+Content-Type: application/json
+
+{
+    "username": "JohnDoe@gmail.com",
+    "password": "12345"
+}
+
+### todo endpoint (protected)
+GET http://localhost:5001/todos
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MiwiaWF0IjoxNzgxMzQ5ODAwLCJleHAiOjE3ODE0MzYyMDB9.ZzHNQmP3J5GfI6EXUWPp8uV__-wNDDztYE-ui-iZ4p0
+
+### Create a new todo POST
+POST http://localhost:5001/todos
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MiwiaWF0IjoxNzgxMzQ5ODAwLCJleHAiOjE3ODE0MzYyMDB9.ZzHNQmP3J5GfI6EXUWPp8uV__-wNDDztYE-ui-iZ4p0
+Content-Type: application/json
+
+{
+    "task": "Finish the projects"
+}
+
+
+###UPdate a todo 
+PUT http://localhost:5001/todos
+
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MiwiaWF0IjoxNzgxMzQ5ODAwLCJleHAiOjE3ODE0MzYyMDB9.ZzHNQmP3J5GfI6EXUWPp8uV__-wNDDztYE-ui-iZ4p0
+Content-Type: application/json
+
+{
+    "completed": 1
+    
+}
+
+###Delete a todo
+DELETE http://localhost:5001/todos
+
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MiwiaWF0IjoxNzgxMzQ5ODAwLCJleHAiOjE3ODE0MzYyMDB9.ZzHNQmP3J5GfI6EXUWPp8uV__-wNDDztYE-ui-iZ4p0
